@@ -1,0 +1,76 @@
+import java.util.Scanner;
+
+class CallHistoryStack {
+    int[] stack;
+    int top;
+    int max;
+
+    CallHistoryStack(int size) {
+        max = size;
+        stack = new int[max];
+        top = -1;
+    }
+
+    void push(int number) {
+        if (top == max - 1) {
+            System.out.println("Missed call list full");
+            return;
+        }
+        stack[++top] = number;
+        System.out.println("Missed call from " + number + " added");
+    }
+
+    void pop() {
+        if (top == -1) {
+            System.out.println("No missed calls");
+            return;
+        }
+        System.out.println("Last missed call from " + stack[top--]);
+    }
+
+    void display() {
+        if (top == -1) {
+            System.out.println("No missed calls to display");
+            return;
+        }
+        System.out.println("Missed Calls (Latest first):");
+        for (int i = top; i >= 0; i--) {
+            System.out.println(stack[i]);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        CallHistoryStack calls = new CallHistoryStack(5);
+
+        while (true) {
+            System.out.println("\n1. Add Missed Call");
+            System.out.println("2. View Last Missed Call");
+            System.out.println("3. Display All Missed Calls");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Phone Number: ");
+                    calls.push(sc.nextInt());
+                    break;
+
+                case 2:
+                    calls.pop();
+                    break;
+
+                case 3:
+                    calls.display();
+                    break;
+
+                case 4:
+                    return;
+            }
+        }
+    }
+}
