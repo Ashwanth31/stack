@@ -1,10 +1,11 @@
-import java.util.Scanner;
+#include <iostream>
+using namespace std;
 
 class CallHistoryStack {
-    int[] stack;
-    int top;
-    int max;
+    int* stack;
+    int top, max;
 
+public:
     CallHistoryStack(int size) {
         max = size;
         stack = new int[max];
@@ -13,64 +14,62 @@ class CallHistoryStack {
 
     void push(int number) {
         if (top == max - 1) {
-            System.out.println("Missed call list full");
+            cout << "Missed call list full\n";
             return;
         }
         stack[++top] = number;
-        System.out.println("Missed call from " + number + " added");
+        cout << "Missed call from " << number << " added\n";
     }
 
     void pop() {
         if (top == -1) {
-            System.out.println("No missed calls");
+            cout << "No missed calls\n";
             return;
         }
-        System.out.println("Last missed call from " + stack[top--]);
+        cout << "Last missed call from " << stack[top--] << endl;
     }
 
     void display() {
         if (top == -1) {
-            System.out.println("No missed calls to display");
+            cout << "No missed calls to display\n";
             return;
         }
-        System.out.println("Missed Calls (Latest first):");
+        cout << "Missed Calls (Latest first):\n";
         for (int i = top; i >= 0; i--) {
-            System.out.println(stack[i]);
+            cout << stack[i] << endl;
         }
     }
-}
+};
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        CallHistoryStack calls = new CallHistoryStack(5);
+int main() {
+    CallHistoryStack calls(5);
+    int choice, number;
 
-        while (true) {
-            System.out.println("\n1. Add Missed Call");
-            System.out.println("2. View Last Missed Call");
-            System.out.println("3. Display All Missed Calls");
-            System.out.println("4. Exit");
-            System.out.print("Enter choice: ");
+    while (true) {
+        cout << "\n1. Add Missed Call";
+        cout << "\n2. View Last Missed Call";
+        cout << "\n3. Display All Missed Calls";
+        cout << "\n4. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
 
-            int choice = sc.nextInt();
+        switch (choice) {
+            case 1:
+                cout << "Enter Phone Number: ";
+                cin >> number;
+                calls.push(number);
+                break;
 
-            switch (choice) {
-                case 1:
-                    System.out.print("Enter Phone Number: ");
-                    calls.push(sc.nextInt());
-                    break;
+            case 2:
+                calls.pop();
+                break;
 
-                case 2:
-                    calls.pop();
-                    break;
+            case 3:
+                calls.display();
+                break;
 
-                case 3:
-                    calls.display();
-                    break;
-
-                case 4:
-                    return;
-            }
+            case 4:
+                return 0;
         }
     }
 }
